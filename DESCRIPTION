@@ -1,15 +1,15 @@
 Package: praatpicture
 Title: 'Praat Picture' Style Plots of Acoustic Data
-Version: 1.6.2
+Version: 1.7.0
 Authors@R: 
     person("Rasmus", "Puggaard-Rode", 
-    email = "r.puggaard@phonetik.uni-muenchen.de", 
+    email = "rasmus.puggaard-rode@ling-phil.ox.ac.uk", 
     role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0003-4522-9987"))
 Description: Quickly and easily generate plots of acoustic data aligned with transcriptions similar to those made in 'Praat' using either derived signals generated directly in R with 'wrassp' or imported derived signals from 'Praat'. Provides easy and fast out-of-the-box solutions but also a high extent of  flexibility. Also provides options for embedding audio in figures and animating figures.
 License: Apache License (>= 2)
 Encoding: UTF-8
-RoxygenNote: 7.2.3
+RoxygenNote: 7.3.3
 Imports: av (>= 0.9.0), bslib (>= 0.6.1), crayon (>= 1.5.2), emuR (>=
         2.4.2), gifski (>= 1.12.0.2), graphics (>= 4.3.2), grDevices
         (>= 4.3.2), gsignal (>= 0.3.5), ipa (>= 0.1.0), multitaper (>=
@@ -20,9 +20,9 @@ Imports: av (>= 0.9.0), bslib (>= 0.6.1), crayon (>= 1.5.2), emuR (>=
 URL: https://github.com/rpuggaardrode/praatpicture
 BugReports: https://github.com/rpuggaardrode/praatpicture/issues
 NeedsCompilation: no
-Packaged: 2025-08-25 11:27:45 UTC; rasmu
+Packaged: 2025-12-08 16:11:00 UTC; cpgl0183
 Author: Rasmus Puggaard-Rode [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0003-4522-9987>)
-Maintainer: Rasmus Puggaard-Rode <r.puggaard@phonetik.uni-muenchen.de>
+Maintainer: Rasmus Puggaard-Rode <rasmus.puggaard-rode@ling-phil.ox.ac.uk>
 Repository: CRAN
-Date/Publication: 2025-08-25 11:40:02 UTC
+Date/Publication: 2025-12-08 21:50:02 UTC
