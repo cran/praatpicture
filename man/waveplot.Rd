@@ -187,12 +187,14 @@ the y-axis? Default is \code{FALSE}.}
 
 \item{axisDigits}{Numeric giving the number of digits to print for
 values along the y-axis of the waveform. Default is \code{3}. If \code{0} is passed,
-the y-axis is suppressed. Note that this only applies when
-\code{min_max_only = TRUE}, as otherwise the look of the y-axis is determined
-entirely using \code{grDevices::axisTicks()}.}
+the y-axis is suppressed. Alternatively a vector of numbers, if different
+numbers should be used for different channels. Note that this only
+applies when \code{min_max_only = TRUE}, as otherwise the look of the y-axis is
+determined entirely using \code{grDevices::axisTicks()}.}
 
 \item{lineWidth}{Number giving the line width to use for plotting
-the waveform. Default is \code{1}.}
+the waveform. Default is \code{1}. Alternatively a vector of numbers, if
+different line widths should be used for different channels.}
 
 \item{cn}{Vector of strings with channel names to be printed on the y-axis
 if \code{channelNames} is \code{TRUE}.}
@@ -209,7 +211,8 @@ done with the \code{start} and \code{end} arguments which must be numbers or num
 vectors, or using the \code{tier} and \code{label} arguments to highlight based on
 information in a plotted TextGrid. Further contains the argument
 \code{color} (string, see \code{color}), and \code{background}
-(a string specifying a background color).}
+(a string specifying a background color). Can be nested lists to highlight
+different parts of a figure in different ways.}
 
 \item{drawSize}{Number indicating the line width of plot components where
 the \verb{_plotType} is \code{'draw'} (i.e., pitch, formants, or intensity rendered as

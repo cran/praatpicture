@@ -104,11 +104,13 @@
 #' the y-axis? Default is `FALSE`.
 #' @param axisDigits Numeric giving the number of digits to print for
 #' values along the y-axis of the waveform. Default is `3`. If `0` is passed,
-#' the y-axis is suppressed. Note that this only applies when
-#' `min_max_only = TRUE`, as otherwise the look of the y-axis is determined
-#' entirely using `grDevices::axisTicks()`.
+#' the y-axis is suppressed. Alternatively a vector of numbers, if different
+#' numbers should be used for different channels. Note that this only
+#' applies when `min_max_only = TRUE`, as otherwise the look of the y-axis is
+#' determined entirely using `grDevices::axisTicks()`.
 #' @param lineWidth Number giving the line width to use for plotting
-#' the waveform. Default is `1`.
+#' the waveform. Default is `1`. Alternatively a vector of numbers, if
+#' different line widths should be used for different channels.
 #' @param cn Vector of strings with channel names to be printed on the y-axis
 #' if `channelNames` is `TRUE`.
 #' @param min_max_only Logical; should only minimum and maximum values be given
@@ -122,7 +124,8 @@
 #' vectors, or using the `tier` and `label` arguments to highlight based on
 #' information in a plotted TextGrid. Further contains the argument
 #' `color` (string, see `color`), and `background`
-#' (a string specifying a background color).
+#' (a string specifying a background color). Can be nested lists to highlight
+#' different parts of a figure in different ways.
 #' @param drawSize Number indicating the line width of plot components where
 #' the `_plotType` is `'draw'` (i.e., pitch, formants, or intensity rendered as
 #' line plots). Default is `1`. Controls the `lwd` argument of
@@ -160,6 +163,8 @@ waveplot <- function(sig, bit, t, start, tfrom0=TRUE, nchan=1,
                      drawSize=1, speckleSize=1) {
 
   if (length(color) != nchan) color <- rep(color, nchan)
+  if (length(lineWidth) != nchan) lineWidth <- rep(lineWidth, nchan)
+  if (length(axisDigits) != nchan) axisDigits <- rep(axisDigits, nchan)
 
   if (tfrom0) {
     org_start <- start
@@ -189,22 +194,22 @@ waveplot <- function(sig, bit, t, start, tfrom0=TRUE, nchan=1,
     } else {
       yax <- 'n'
       ytix <- c(currentEnergyRange[1], 0, currentEnergyRange[2])
-      if (axisDigits == 0) {
+      if (axisDigits[j] == 0) {
         ytixLabs <- rep('', 3)
       } else {
-        ytixLabs <- c(round(currentEnergyRange[1], axisDigits), 0,
-                      round(currentEnergyRange[2], axisDigits))
+        ytixLabs <- c(round(currentEnergyRange[1], axisDigits[j]), 0,
+                      round(currentEnergyRange[2], axisDigits[j]))
       }
     }
 
-    if (!is.null(highlight)) {
-      highlight_t <- c()
-      highlight_w <- c()
+    create_highlighting <- function(highlight, sig, t) {
+      hl_t <- c()
+      hl_w <- c()
       for (int in 1:length(highlight$start)) {
         times <- which(t > highlight$start[int] & t < highlight$end[int])
-        highlight_t <- c(highlight_t, t[times[-length(times)]+1],
-                         max(t[times] + 0.0001))
-        highlight_w <- c(highlight_w, sig[times[-length(times)],j], NA)
+        hl_t <- c(hl_t, t[times[-length(times)]+1],
+                  max(t[times] + 0.0001))
+        hl_w <- c(hl_w, sig[times[-length(times)],j], NA)
       }
       if (any(highlight$start < t[1])) {
         highlight$start[which(highlight$start < t[1])] <- t[1]
@@ -213,23 +218,36 @@ waveplot <- function(sig, bit, t, start, tfrom0=TRUE, nchan=1,
         highlight$end[which(highlight$end > max(t))] <- max(t)
       }
       if (!'color' %in% names(highlight)) highlight$color <- color
+      return(list(params = highlight, hl_t = hl_t, hl_w = hl_w))
     }
 
     plot(t[-1], sig[,j], type='l', xlab='', xaxt='n', ylab='', yaxt=yax,
-         col=color[j], lwd=lineWidth, ylim=currentEnergyRange)
+         col=color[j], lwd=lineWidth[j], ylim=currentEnergyRange)
 
     if (!is.null(highlight)) {
-      if ('background' %in% names(highlight)) {
-        graphics::rect(highlight$start,
-                       -abs(currentEnergyRange[1] * 2),
-                       highlight$end,
-                       currentEnergyRange[2] * 2,
-                       col = highlight$background, border = NA)
+      if (any(sapply(highlight, is.list))) {
+        highlightLoopDepth <- sum(sapply(highlight, is.list))
+      } else {
+        highlightLoopDepth <- 1
       }
-      graphics::lines(highlight_t,
-                      highlight_w,
-                      col=highlight$color,
-                      lwd=lineWidth)
+      for (i in 1:highlightLoopDepth) {
+        if (any(sapply(highlight, is.list))) {
+          thisHL <- create_highlighting(highlight[[i]], sig, t)
+        } else {
+          thisHL <- create_highlighting(highlight, sig, t)
+        }
+        if ('background' %in% names(thisHL$params)) {
+          graphics::rect(thisHL$params$start,
+                         -abs(currentEnergyRange[1] * 2),
+                         thisHL$params$end,
+                         currentEnergyRange[2] * 2,
+                         col = thisHL$params$background, border = NA)
+        }
+        graphics::lines(thisHL$hl_t,
+                        thisHL$hl_w,
+                        col=thisHL$params$color,
+                        lwd=lineWidth[j])
+      }
     }
 
     if (yax == 'n' & !min_max_only[ind]) graphics::axis(2, at=ytix)
