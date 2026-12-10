@@ -1,6 +1,6 @@
-7ea75f575519f41bc2501963d9832146 *DESCRIPTION
+f0c659e40b39dd9f6a17c82cfa2b175c *DESCRIPTION
 7f9048643bc169802ecf68755b1ab18a *NAMESPACE
-f387fa66d511ec845cb4a21752f81f8d *NEWS.md
+4df1781648eca3ffaa9206ddfa6f1a89 *NEWS.md
 da3a347438c7b61caa49c09f2d8e8b4a *R/conv2sc.R
 d0fb66fe1607bbb4e44063dfe0a78708 *R/draw_arrow.R
 921603f50d81fd14093881b071b78c5d *R/draw_lines.R
@@ -15,10 +15,10 @@ e99936293a13c718b280d007f34e2499 *R/make_TextGrid.R
 6fb12335b9783c752fe4e972acc6462d *R/pitch_overlay.R
 02598cd8cb88c37b3e9b0cca86e60881 *R/pitchplot.R
 1127992fd31725a9c7e464b6db571d30 *R/praatanimation.R
-711934c383d2e56a3818018766bd81dc *R/praatpicture.R
+3531d59821903fada64ad6d8cc2966bf *R/praatpicture.R
 06acc82ee4f446ad3cc341063318f57a *R/shiny_praatpicture.R
 4715e7338430c8103d3afd89b7f5bfd8 *R/specplot.R
-bd1fc0d1336d61a0f1119046e63dbb6d *R/talking_praatpicture.R
+d0c6b14510018ae6bb370f6326e6ee13 *R/talking_praatpicture.R
 6cbc37be0411b759635c85a77c78e598 *R/tg_createTier.R
 7c4a07dded0b6fdfa6ee43eaf8d6b781 *R/tg_stylize.R
 4c4ea922dd9762f4d9783fe1a5029d86 *R/tgplot.R
@@ -88,10 +88,10 @@ f800a96b066aff5be56fd88521a137f8 *man/make_annot.Rd
 8b82a8463a43e8aaba8c998862df49b8 *man/pitch_overlay.Rd
 a169ce279b40b1f2c6c24d0d5096ac07 *man/pitchplot.Rd
 ee0f96502c1629295ec29d2df946864b *man/praatanimation.Rd
-39fb824f43979fd4b78e5983a5443f7c *man/praatpicture.Rd
+5059b70e77ccf8db609efdd4a791b4bb *man/praatpicture.Rd
 fa9113fcba5505e85d1b936c96f7f35a *man/shiny_praatpicture.Rd
 bcb567dfdc12c1af793945a84d67371d *man/specplot.Rd
-c2e1817b67014a01c5633ec3584f0999 *man/talking_praatpicture.Rd
+ad25228955a8d205e215edde24b6bfea *man/talking_praatpicture.Rd
 ba60d13b83432e16883802cf484833c5 *man/tg_createTier.Rd
 c0d7c9f7e006cc95a038f3f261d782eb *man/tg_stylize.Rd
 19e852f0c0086d5ba71b4662b1a2a77e *man/tgplot.Rd
